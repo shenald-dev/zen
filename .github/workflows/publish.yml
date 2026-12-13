@@ -41,6 +41,8 @@ jobs:
 
       - name: Check version against PyPI registry
         id: check_version
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python -c "
           import urllib.request, json, tomllib, os
@@ -52,14 +54,14 @@ jobs:
 
           try:
               req = urllib.request.Request(f'https://pypi.org/pypi/{pkg_name}/json', headers={'User-Agent': 'GitHubActions'})
-              with urllib.request.urlopen(req) as resp:
+              with urllib.request.urlopen(req, timeout=30) as resp:
                   pypi_data = json.loads(resp.read().decode())
                   pypi_ver = pypi_data['info']['version']
           except Exception:
               pypi_ver = '0.0.0'
 
           print(f'Package: {pkg_name} | Local: {local_ver} | PyPI: {pypi_ver}')
-          is_manual = '${{ github.event_name }}' in ['workflow_dispatch', 'release']
+          is_manual = os.environ.get('EVENT_NAME') in ['workflow_dispatch', 'release']
           should_publish = (local_ver != pypi_ver) or is_manual
 
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
@@ -72,4 +74,7 @@ jobs:
 
       - name: Publish to PyPI
         if: steps.check_version.outputs.should_publish == 'true'
-        run: twine upload -u __token__ -p "${{ secrets.PYPI_API_TOKEN }}" dist/* --skip-existing
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: twine upload dist/* --skip-existing

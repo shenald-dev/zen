@@ -61,7 +61,7 @@ def focus(  # pylint: disable=too-many-statements,too-many-branches
             title_text = (
                 f"[bold green]☕ Break Time: {minutes} "
                 f"{minute_str}[/bold green]\n"
-                "[gray]Rest and recharge.[/gray]"
+                "[dim]Rest and recharge.[/dim]"
             )
             border_style = "green"
             task_desc = "[green]Recharging..."
@@ -70,7 +70,7 @@ def focus(  # pylint: disable=too-many-statements,too-many-branches
             title_text = (
                 f"[bold cyan]🧘 Zen Mode Activated: {minutes} "
                 f"{minute_str} of Deep Work[/bold cyan]\n"
-                "[gray]Do not disturb. No GUI, just flow.[/gray]"
+                "[dim]Do not disturb. No GUI, just flow.[/dim]"
             )
             border_style = "cyan"
             task_desc = "[cyan]Flow State..."

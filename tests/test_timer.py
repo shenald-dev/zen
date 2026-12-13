@@ -277,3 +277,27 @@ def test_main(mocker: MockerFixture) -> None:
     from zen.timer import main
     main()
     mock_app.assert_called_once()
+
+
+def test_subtitle_markup_emits_valid_ansi_style(mocker: MockerFixture) -> None:
+    """Test that focus and break subtitles use valid Rich markup styling."""
+    # pylint: disable=import-outside-toplevel
+    import io
+    from rich.console import Console
+
+    for args, subtitle in (
+        (["1"], "Do not disturb. No GUI, just flow."),
+        (["1", "--break"], "Rest and recharge."),
+    ):
+        buf = io.StringIO()
+        real_console = Console(
+            file=buf, force_terminal=True, color_system="truecolor"
+        )
+        mocker.patch("rich.console.Console", return_value=real_console)
+        mocker.patch("time.sleep")
+        mocker.patch("time.monotonic", side_effect=MockMonotonic())
+
+        result = runner.invoke(app, args)
+        assert result.exit_code == 0
+        rendered = buf.getvalue()
+        assert f"\x1b[2m{subtitle}\x1b[0m" in rendered

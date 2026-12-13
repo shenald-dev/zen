@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- fix: replace invalid Rich `[gray]` markup tag with `[dim]` in focus and break session panels so subtitle styling renders properly.
+- chore(build): migrate `pyproject.toml` license metadata to PEP 639 (`license = "MIT"`, `license-files = ["LICENSE"]`, `setuptools>=77.0.0`) to eliminate deprecation warnings ahead of the 2027-02-18 removal deadline, and raise `pytest` dev lower bound to `>=9.0.3` (`PYSEC-2026-1845`).
+- chore(ci): harden `publish.yml` with a 30s PyPI HTTP timeout and environment-variable passing for `EVENT_NAME` and Twine credentials.
 - fix: make CLI range-validation tests resilient to Typer error-message changes (repairs 2 failing tests on fresh installs with Typer >= 0.29).
 - docs: correct `--silent` description — it suppresses the terminal bell; no desktop notifications are sent.
 - chore: rebuild CHANGELOG — merge duplicate version sections, drop escaped-backtick duplicate entries, restore descending version order.
